@@ -8,18 +8,25 @@ a consistent configurable api for access, management, modification and persisten
 turns this: (model definition and configuration)
 ```javascript 
 angular.module('myApp',[]).config(function(stormConfigProvider){
+	var t = stormConfigProvider.propertyTypes;
     stormConfigProvider.setup({
 								  key:"ID"							 		
 							  });
     stormConfigProvider.define([{
-            $name: 'TaskList',            
-            Name: ['string', {required: true, maxLength: 40}],
-            Tasks: ['nested', {eager:true}]            
+            model: 'TaskList',
+			properties:[
+				['Name',t.Scalar, {required: true, maxLength: 40}],
+				'Description', // implicitly t.Scalar no validation
+            	['Tasks',t.Collection,{nested:true, eager:true}]         
+			]            
         },{
-            $name: 'Task',
-            Name: ['string', {required: true}],
-            TaskListID: 'foreignKey',
-            DoneTime: 'datetime'            
+            model: 'Task',
+			properties:[
+				['Name',t.Scalar, {required: true}],
+	            ['TaskListID',t.foreignKey'],
+    	        ['DoneTime',t.Date]
+			]
+                        
         }]); 
 }); 
 ```
