@@ -1,4 +1,3 @@
-
 # angular-storm - alpha 0.0.1
 ##### [plunker](http://plnkr.co) - not released **|** clone and [build](#build) **|** `$ bower install angular-storm` **|** [regular],[minified],[zip]
 ___
@@ -23,7 +22,7 @@ angular.module('myApp',[]).config(function(stormConfigProvider){
             model: 'Task',
 			properties:[
 				['Name',t.Scalar, {required: true}],
-	            ['TaskListID',t.foreignKey'],
+	            ['TaskListID',t.foreignKey],
     	        ['DoneTime',t.Date]
 			]
                         
